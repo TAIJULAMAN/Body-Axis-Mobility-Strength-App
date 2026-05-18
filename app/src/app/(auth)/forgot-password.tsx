@@ -109,7 +109,7 @@ export default function ForgotPasswordScreen() {
 
               <Text style={styles.cardTitle}>Forgot Password</Text>
               <Text style={styles.cardSubtitle}>
-                We will send a code to your email.
+                We will send a code to your email
               </Text>
 
               {/* Input Group */}
