@@ -4,11 +4,11 @@ import {
   Keyboard,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  TouchableWithoutFeedback,
   View,
 } from 'react-native';
 import { Image } from 'expo-image';
@@ -18,6 +18,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTheme } from '@/hooks/use-theme';
+import { AuthHeader } from '@/components/ui/AuthHeader';
 
 import { useVerifyOtpMutation } from '@/redux/api/authApi';
 import { getApiErrorMessage } from '@/utils/apiError';
@@ -77,143 +78,130 @@ export default function SetPasswordScreen() {
   };
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-      <View style={styles.container}>
-        <SafeAreaView style={styles.safeArea}>
-          {/* Custom Header Bar */}
-          <View style={styles.headerBar}>
-            <TouchableOpacity
-              activeOpacity={0.7}
-              onPress={() => router.back()}
-              style={styles.headerButton}
-            >
-              <Feather name="arrow-left" size={22} color={theme.text} />
-            </TouchableOpacity>
-
-            <Image
-              source={require('@/assets/images/app/Body Axis™.png')}
-              style={styles.headerLogo}
-              contentFit="contain"
-            />
-
-            <TouchableOpacity activeOpacity={0.7} style={styles.headerButton}>
-              <Feather name="help-circle" size={22} color={theme.textSecondary} />
-            </TouchableOpacity>
-          </View>
+    <View style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <AuthHeader onBackPress={() => router.back()} onHelpPress={() => {}} />
 
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             style={styles.keyboardView}
           >
-            {/* Logo/Icon above the card */}
-            <Image
-              source={require('@/assets/images/forgotIcon.png')}
-              style={styles.forgotIcon}
-              contentFit="contain"
-            />
-
-            {/* Main Center Card Container */}
-            <View style={styles.card}>
-              <Text style={styles.cardTitle}>Set New Password</Text>
-              <Text style={styles.cardSubtitle}>
-                Choose a strong and secure password for your account
-              </Text>
-
-              <View style={styles.passwordFields}>
-                <View style={styles.inputGroup}>
-                  <Text style={styles.label}>NEW PASSWORD</Text>
-                  <View style={styles.inputWrapper}>
-                    <Feather name="lock" size={18} color={theme.textSecondary} style={styles.inputIcon} />
-                    <Controller
-                      control={control}
-                      name="newPassword"
-                      render={({ field: { onBlur, onChange, value } }) => (
-                        <TextInput
-                          style={styles.input}
-                          placeholder="••••••••"
-                          placeholderTextColor={theme.textSecondary}
-                          secureTextEntry
-                          autoCapitalize="none"
-                          value={value}
-                          onBlur={onBlur}
-                          onChangeText={onChange}
-                        />
-                      )}
-                    />
-                  </View>
-                  {errors.newPassword?.message && (
-                    <Text style={styles.errorText}>{errors.newPassword.message}</Text>
-                  )}
-                </View>
-
-                <View style={styles.inputGroup}>
-                  <Text style={styles.label}>CONFIRM PASSWORD</Text>
-                  <View style={styles.inputWrapper}>
-                    <View style={styles.inputIcon}>
-                      <HugeiconsIcon icon={ShieldBanIcon} size={18} color={theme.textSecondary} />
-                    </View>
-                    <Controller
-                      control={control}
-                      name="confirmNewPassword"
-                      render={({ field: { onBlur, onChange, value } }) => (
-                        <TextInput
-                          style={styles.input}
-                          placeholder="••••••••"
-                          placeholderTextColor={theme.textSecondary}
-                          secureTextEntry
-                          autoCapitalize="none"
-                          value={value}
-                          onBlur={onBlur}
-                          onChangeText={onChange}
-                        />
-                      )}
-                    />
-                  </View>
-                  {errors.confirmNewPassword?.message && (
-                    <Text style={styles.errorText}>
-                      {errors.confirmNewPassword.message}
-                    </Text>
-                  )}
-                </View>
-              </View>
-
-              {/* Submit Action Button */}
-              <CustomButton
-                title="Reset Password"
-                isLoading={isLoading}
-                onPress={handleSubmit(handleResetPassword)}
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              style={styles.scrollView}
+              contentContainerStyle={styles.scrollContent}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="on-drag"
+            >
+              {/* Logo/Icon above the card */}
+              <Image
+                source={require('@/assets/images/forgotIcon.png')}
+                style={styles.forgotIcon}
+                contentFit="contain"
               />
 
-              {/* Back to Login Link */}
-              <TouchableOpacity
-                activeOpacity={0.7}
-                onPress={() => router.replace('/(auth)/sign-in')}
-                style={styles.backToLoginContainer}
-              >
-                <Feather name="arrow-left" size={16} color={theme.secondary} style={styles.backIcon} />
-                <Text style={styles.backToLoginText}>Back to Login</Text>
-              </TouchableOpacity>
-            </View>
+              {/* Main Center Card Container */}
+              <View style={styles.card}>
+                <Text style={styles.cardTitle}>Set New Password</Text>
+                <Text style={styles.cardSubtitle}>
+                  Choose a strong and secure password for your account
+                </Text>
 
-            {/* Premium Encryption Footer */}
-            <View style={styles.footerContainer}>
-              <Text style={styles.footerProtectedText}>
-                PROTECTED BY BODY AXIS ENCRYPTION
-              </Text>
-              <View style={styles.footerLinksRow}>
-                <TouchableOpacity activeOpacity={0.7}>
-                  <Text style={styles.footerLink}>Privacy Policy</Text>
-                </TouchableOpacity>
-                <Text style={styles.footerBullet}>•</Text>
-                <TouchableOpacity activeOpacity={0.7}>
-                  <Text style={styles.footerLink}>Support</Text>
+                <View style={styles.passwordFields}>
+                  <View style={styles.inputGroup}>
+                    <Text style={styles.label}>NEW PASSWORD</Text>
+                    <View style={styles.inputWrapper}>
+                      <Feather name="lock" size={18} color={theme.textSecondary} style={styles.inputIcon} />
+                      <Controller
+                        control={control}
+                        name="newPassword"
+                        render={({ field: { onBlur, onChange, value } }) => (
+                          <TextInput
+                            style={styles.input}
+                            placeholder="••••••••"
+                            placeholderTextColor={theme.textSecondary}
+                            secureTextEntry
+                            autoCapitalize="none"
+                            value={value}
+                            onBlur={onBlur}
+                            onChangeText={onChange}
+                          />
+                        )}
+                      />
+                    </View>
+                    {errors.newPassword?.message && (
+                      <Text style={styles.errorText}>{errors.newPassword.message}</Text>
+                    )}
+                  </View>
+
+                  <View style={styles.inputGroup}>
+                    <Text style={styles.label}>CONFIRM PASSWORD</Text>
+                    <View style={styles.inputWrapper}>
+                      <View style={styles.inputIcon}>
+                        <HugeiconsIcon icon={ShieldBanIcon} size={18} color={theme.textSecondary} />
+                      </View>
+                      <Controller
+                        control={control}
+                        name="confirmNewPassword"
+                        render={({ field: { onBlur, onChange, value } }) => (
+                          <TextInput
+                            style={styles.input}
+                            placeholder="••••••••"
+                            placeholderTextColor={theme.textSecondary}
+                            secureTextEntry
+                            autoCapitalize="none"
+                            value={value}
+                            onBlur={onBlur}
+                            onChangeText={onChange}
+                          />
+                        )}
+                      />
+                    </View>
+                    {errors.confirmNewPassword?.message && (
+                      <Text style={styles.errorText}>
+                        {errors.confirmNewPassword.message}
+                      </Text>
+                    )}
+                  </View>
+                </View>
+
+                {/* Submit Action Button */}
+                <CustomButton
+                  title="Reset Password"
+                  isLoading={isLoading}
+                  onPress={handleSubmit(handleResetPassword)}
+                />
+
+                {/* Back to Login Link */}
+                <TouchableOpacity
+                  activeOpacity={0.7}
+                  onPress={() => router.replace('/(auth)/sign-in')}
+                  style={styles.backToLoginContainer}
+                >
+                  <Feather name="arrow-left" size={16} color={theme.secondary} style={styles.backIcon} />
+                  <Text style={styles.backToLoginText}>Back to Login</Text>
                 </TouchableOpacity>
               </View>
-            </View>
+
+              {/* Premium Encryption Footer */}
+              <View style={styles.footerContainer}>
+                <Text style={styles.footerProtectedText}>
+                  PROTECTED BY BODY AXIS ENCRYPTION
+                </Text>
+                <View style={styles.footerLinksRow}>
+                  <TouchableOpacity activeOpacity={0.7}>
+                    <Text style={styles.footerLink}>Privacy Policy</Text>
+                  </TouchableOpacity>
+                  <Text style={styles.footerBullet}>•</Text>
+                  <TouchableOpacity activeOpacity={0.7}>
+                    <Text style={styles.footerLink}>Support</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </ScrollView>
           </KeyboardAvoidingView>
         </SafeAreaView>
-      </View>
-    </TouchableWithoutFeedback>
+    </View>
   );
 }
 
@@ -225,29 +213,19 @@ const createStyles = (theme: ReturnType<typeof useTheme>) => StyleSheet.create({
   safeArea: {
     flex: 1,
   },
-  headerBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    height: 56,
-    borderBottomWidth: 1,
-    borderBottomColor: theme.cardBorder,
-  },
-  headerButton: {
-    padding: 4,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  headerLogo: {
-    width: 110,
-    height: 22,
-  },
   keyboardView: {
     flex: 1,
+  },
+  scrollView: {
+    flex: 1,
+    width: '100%',
+  },
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
+    paddingVertical: 24,
   },
   card: {
     backgroundColor: theme.cardBackground,
@@ -258,11 +236,11 @@ const createStyles = (theme: ReturnType<typeof useTheme>) => StyleSheet.create({
     paddingHorizontal: 24,
     paddingVertical: 32,
     alignItems: 'center',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
-    elevation: 8,
+    elevation: 1,
+    shadowColor: theme.text,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
   },
   forgotIcon: {
     width: 120,
