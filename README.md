@@ -40,7 +40,7 @@
   <a href="https://play.google.com/store/apps/details?id=com.jointhebodyinstitute.bodyaxis"><b>Google Play (Android)</b></a> &nbsp;•&nbsp;
   <a href="#architecture"><b>Architecture</b></a> &nbsp;•&nbsp;
   <a href="#core-features"><b>Core Features</b></a> &nbsp;•&nbsp;
-  <a href="https://github.com/mohammad-al-asad/Body-Axis/issues"><b>Report Issue</b></a>
+  <a href="https://github.com/TAIJULAMAN/Body-Axis-Mobility-Strength/issues"><b>Report Issue</b></a>
 </p>
 
 <br />
@@ -52,7 +52,7 @@
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
 - [ Title & Value Proposition](#overview)
 - [ Tech Stack Badges](#tech-stack)
@@ -76,25 +76,25 @@
 
 <a id="interface-preview"></a>
 
-## 🖼️ Interface Preview & Production Metrics
+## Interface Preview & Production Metrics
 
 Body Axis is live in production across the globe on **Apple App Store** and **Google Play Store**, serving **2,800+ active members** with a **4.8 ★ user rating** and scalable recurring subscription revenue.
 
-|                               **Apple App Store (iOS)**                                |                                **Google Play Store (Android)**                                 |
-| :------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
-| <img src="./showcase/appleStore.png" alt="Body Axis on Apple App Store" width="480" />  |  <img src="./showcase/playStore.png" alt="Body Axis on Google Play Store" width="480" />       |
-|                 _Ranked 4.8★ with targeted mobility and strength plans_                 |                     _Cross-platform parity with offline video training_                        |
+|                               **Apple App Store (iOS)**                                |                             **Google Play Store (Android)**                             |
+| :------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------: |
+| <img src="./showcase/appleStore.png" alt="Body Axis on Apple App Store" width="480" /> | <img src="./showcase/playStore.png" alt="Body Axis on Google Play Store" width="480" /> |
+|                _Ranked 4.8★ with targeted mobility and strength plans_                 |                   _Cross-platform parity with offline video training_                   |
 
-|                           **Production Revenue & Subscribers**                         |                              **Global Multi-Platform Parity**                                  |
-| :------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------: |
-| <img src="./showcase/revenueCat.png" alt="RevenueCat Live Production Data" width="480" /> | <img src="./showcase/logo.png" alt="Body Axis Mobility & Strength Logo" width="280" />         |
-|              _Live RevenueCat sync: 2,830+ customers & active subscribers_             |                     _Unified experience powered by Expo and React Native_                      |
+|                           **Production Revenue & Subscribers**                            |                            **Global Multi-Platform Parity**                            |
+| :---------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------: |
+| <img src="./showcase/revenueCat.png" alt="RevenueCat Live Production Data" width="480" /> | <img src="./showcase/logo.png" alt="Body Axis Mobility & Strength Logo" width="280" /> |
+|               _Live RevenueCat sync: 2,830+ customers & active subscribers_               |                 _Unified experience powered by Expo and React Native_                  |
 
 ---
 
 <a id="core-features"></a>
 
-## ✨ Core Features & Platform Modules
+## Core Features & Platform Modules
 
 Body Axis is designed to help members improve mobility, eliminate stiffness, and build functional strength through structured, progressive training.
 
@@ -146,7 +146,7 @@ Body Axis is designed to help members improve mobility, eliminate stiffness, and
 
 <a id="architecture"></a>
 
-## 🏗️ Engineering Highlights & Architecture
+## Engineering Highlights & Architecture
 
 <a id="system-architecture"></a>
 
@@ -192,15 +192,15 @@ Body Axis utilizes a modern decoupled full-stack architecture separating client 
 | **Full Exercise Library**    |     View Only     |      Full Access      | Full Access | Full Access |
 | **Offline Video Downloads**  |        ❌         |      Full Access      | Full Access | Full Access |
 | **Custom Workout Builder**   |        ❌         |      Full Access      | Full Access | Full Access |
-| **Workout History & Streak** |    Last 7 Days    |    Unlimited History  | View (All)  | Full Access |
-| **Exercise & Video CMS**     |        ❌         |           ❌          | Full Access | Full Access |
-| **Financial & User Reports** |        ❌         |           ❌          |  View Only  | Full Access |
+| **Workout History & Streak** |    Last 7 Days    |   Unlimited History   | View (All)  | Full Access |
+| **Exercise & Video CMS**     |        ❌         |          ❌           | Full Access | Full Access |
+| **Financial & User Reports** |        ❌         |          ❌           |  View Only  | Full Access |
 
 ---
 
 <a id="project-structure"></a>
 
-## 📂 Project Directory Structure
+## Project Directory Structure
 
 ```plaintext
 Body-Axis/
@@ -253,48 +253,11 @@ Body-Axis/
 
 <a id="local-setup"></a>
 
-## 💻 Local Development & Setup
-
-### Prerequisites
-
-- **Node.js**: v20 LTS or later
-- **Python**: v3.12+
-- **MongoDB**: Local instance or MongoDB Atlas connection string
-- **Xcode** (macOS only, for iOS native run) & **Android Studio** with JDK 17
-
-### 1. API Service Setup
-
-```bash
-cd api
-python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp ../deploy/api.env.example .env
-uvicorn main:app --reload --port 8000
-```
-
-### 2. Admin Dashboard Setup
-
-```bash
-cd dashboard
-npm install
-npm run dev
-```
-
-### 3. Mobile App (Expo) Setup
-
-```bash
-cd app
-npm install
-npx expo run:android           # Run on Android emulator/device
-npx expo run:ios               # Run on iOS simulator (macOS only)
-```
-
 ---
 
 <a id="developer-info"></a>
 
-## 👨‍💻 Developer Info & Socials
+## Developer Info & Socials
 
 Body Axis is architected and engineered by full-stack mobile specialists.
 
@@ -302,13 +265,18 @@ Body Axis is architected and engineered by full-stack mobile specialists.
   - 🌐 GitHub: [@mohammad-al-asad](https://github.com/mohammad-al-asad)
   - 📧 Email: [maasad11914@gmail.com](mailto:maasad11914@gmail.com)
 
+- **Md Shah Aman Patwary** — _Frontend Engineer_
+  - 🌐 GitHub: [@TAIJULAMAN](https://github.com/TAIJULAMAN)
+  - 💼 LinkedIn: [shahamanpatwary](https://www.linkedin.com/in/shahamanpatwary/)
+  - 📧 Email: [mdshahamanpatwary@gmail.com](mailto:mdshahamanpatwary@gmail.com)
+
 - **The Body Institute, LLC** — _Product Owner & Fitness Specialist Organization_
 
 ---
 
 <a id="license"></a>
 
-## 📄 License & Proprietary Notice
+## License & Proprietary Notice
 
 Copyright © 2026 The Body Institute, LLC. All rights reserved.
 
